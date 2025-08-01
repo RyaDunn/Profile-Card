@@ -1,0 +1,251 @@
+/* ===== RESET & BASE ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #121212;
+  color: #eee;
+  font-family: "Poppins", sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ===== LIGHT MODE ===== */
+body.light-mode {
+  background-color: #f4f4f4;
+  color: #111;
+}
+
+/* ===== PROFILE CARD CONTAINER ===== */
+.profile-card {
+  width: 320px;
+  perspective: 1000px; /* for 3D flip */
+  user-select: none;
+}
+
+/* ===== CARD INNER (FLIP CONTAINER) ===== */
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 480px;
+  border-radius: 15px;
+  transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+  box-shadow: 0 0 20px #00fff7aa;
+  cursor: pointer;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  color: #eee;
+}
+
+/* Flip the card when parent has flipped class */
+.profile-card.flipped .card-inner {
+  transform: rotateY(180deg);
+}
+
+/* ===== CARD FACES ===== */
+.card-front,
+.card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 15px;
+  backface-visibility: hidden;
+  padding: 35px 40px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: inherit;
+  color: inherit;
+  box-shadow: inset 0 0 10px #00fff7aa;
+}
+
+/* Back face rotated */
+.card-back {
+  transform: rotateY(180deg);
+  justify-content: flex-start;
+  text-align: center;
+}
+
+/* ===== PROFILE IMAGE ===== */
+.profile-image {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  border: 4px solid #00fff7;
+  object-fit: cover;
+  margin-bottom: 20px;
+  transition: transform 0.3s ease;
+}
+
+.profile-image:hover {
+  transform: scale(1.1);
+}
+
+/* ===== HEADER TEXT ===== */
+header h1 {
+  font-size: 2.2rem;
+  margin-bottom: 8px;
+  font-weight: 700;
+  text-shadow: 0 0 6px #00fff7;
+}
+
+.job-title {
+  font-size: 1.1rem;
+  margin-bottom: 12px;
+  color: #00fff7cc;
+  font-weight: 500;
+  text-shadow: 0 0 4px #00fff7bb;
+}
+
+.bio {
+  font-size: 0.9rem;
+  color: #a0f0f0cc;
+  max-width: 280px;
+  line-height: 1.5;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+/* ===== TOGGLE BUTTON ===== */
+#toggle-theme {
+  background-color: #00fff7;
+  border: none;
+  border-radius: 30px;
+  padding: 12px 25px;
+  font-weight: 600;
+  font-size: 1rem;
+  color: #121212;
+  cursor: pointer;
+  box-shadow: 0 0 10px #00fff7;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  align-self: center;
+  user-select: none;
+  margin-top: auto;
+  position: relative;
+  z-index: 10;
+}
+
+#toggle-theme:hover {
+  background-color: #00d8cc;
+  box-shadow: 0 0 18px #00d8cc, 0 0 40px #00d8cc;
+}
+
+/* ===== SKILLS LIST (BACK) ===== */
+.skills-list {
+  list-style: none;
+  padding: 0;
+  color: #00fff7cc;
+  font-weight: 600;
+  font-size: 1.1rem;
+  margin-top: 20px;
+  max-width: 280px;
+  text-align: left;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.skills-list li {
+  margin: 8px 0;
+  padding-left: 20px;
+  position: relative;
+}
+
+.skills-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: #00fff7;
+  font-weight: 700;
+}
+
+/* ===== BACK BUTTON ===== */
+#flip-back {
+  margin-top: 20px;
+  padding: 12px 25px;
+  border-radius: 30px;
+  border: none;
+  background-color: #00fff7;
+  color: #121212;
+  cursor: pointer;
+  box-shadow: 0 0 10px #00fff7;
+  font-weight: 600;
+  font-size: 1rem;
+  user-select: none;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  align-self: center;
+}
+
+#flip-back:hover {
+  background-color: #00d8cc;
+  box-shadow: 0 0 18px #00d8cc, 0 0 40px #00d8cc;
+}
+
+/* ===== SOCIALS ===== */
+footer {
+  margin-top: 2rem;
+  text-align: center;
+  width: 100%;
+}
+
+.socials {
+  display: inline-flex;
+  gap: 30px;
+  justify-content: center;
+}
+
+.socials a {
+  font-size: 28px;
+  color: #00fff7cc;
+  text-shadow: 0 0 8px #00fff7bb;
+  transition: color 0.3s ease, transform 0.3s ease;
+  user-select: none;
+}
+
+.socials a:hover {
+  color: #00fff7;
+  transform: scale(1.3) rotate(10deg);
+  text-shadow: 0 0 18px #00fff7, 0 0 30px #00fff7;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 420px) {
+  .profile-card {
+    width: 90%;
+  }
+  .card-inner {
+    height: 440px;
+  }
+  .profile-image {
+    width: 110px;
+    height: 110px;
+  }
+  header h1 {
+    font-size: 1.8rem;
+  }
+  .job-title {
+    font-size: 1rem;
+  }
+  .bio {
+    max-width: 100%;
+    margin-bottom: 16px;
+  }
+  #toggle-theme,
+  #flip-back {
+    padding: 10px 20px;
+    font-size: 0.9rem;
+  }
+  .skills-list {
+    max-width: 100%;
+    font-size: 1rem;
+  }
+}

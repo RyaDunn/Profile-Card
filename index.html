@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Page Title (shows in browser tab) -->
+    <title>Ryan Dunning | Front-End Developer</title>
+
+    <!-- External CSS File -->
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- Font Awesome Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <!-- Google Font: Poppins -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Favicon (optional small icon in browser tab) -->
+    <link rel="icon" href="favicon-32x32.png" type="image/png" />
+  </head>
+
+  <body>
+    <main>
+      <div class="profile-card">
+        <div class="card-inner">
+          <!-- Front of the card -->
+          <div class="card-front">
+            <!-- Profile Image -->
+            <img
+              src="photo.jpg"
+              alt="Profile Picture of Ryan Dunning"
+              class="profile-image"
+            />
+
+            <!-- Header Section: Name, Job Title, Bio -->
+            <header>
+              <h1>Ryan Dunning</h1>
+              <p class="job-title">Front-End Developer</p>
+              <p class="bio">
+                Passionate about building sleek, modern, responsive websites.
+                Focused on mastering front-end development everyday!
+              </p>
+            </header>
+
+            <!-- Dark Mode Toggle Button -->
+            <button
+              id="toggle-theme"
+              aria-pressed="false"
+              aria-label="Toggle dark mode"
+            >
+              Toggle Dark Mode
+            </button>
+          </div>
+
+          <!-- Back of the card -->
+          <div class="card-back">
+            <h2>Skills</h2>
+            <ul class="skills-list" aria-label="List of Ryan's skills">
+              <li>HTML5</li>
+              <li>CSS3</li>
+              <li>Vanilla JS</li>
+              <li>VS Code</li>
+              <li>Git / GitHub</li>
+            </ul>
+            <button id="flip-back" aria-label="Flip card back to front">Back</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer with Social Media Links -->
+    <footer>
+      <div class="socials" aria-label="Social media links">
+        <!-- Facebook Profile Link -->
+        <a
+          href="https://www.facebook.com/ryan.dunning.2025/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Ryan Dunning's Facebook"
+        >
+          <i class="fab fa-facebook"></i>
+        </a>
+
+        <!-- GitHub Profile Link -->
+        <a
+          href="https://github.com/RyaDunn"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Ryan Dunning's GitHub"
+        >
+          <i class="fab fa-github"></i>
+        </a>
+      </div>
+    </footer>
+
+    <!-- JavaScript File for Theme Toggle and Card Flip -->
+    <script src="script.js"></script>
+  </body>
+</html>
